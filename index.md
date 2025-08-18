@@ -254,19 +254,68 @@ Transformer      Zero-shot        In-context      Multimodal
 - 内部目标与时间表
 - 社会影响与治理挑战
 
+#### [第16章：关键论文与技术里程碑](chapter16.md)
+- 基础研究论文（2016-2018）
+  - Generative Adversarial Networks改进
+  - PPO算法论文
+  - Transformer在NLP的应用
+- GPT系列论文（2018-2023）
+  - GPT-1: Improving Language Understanding
+  - GPT-2: Language Models are Unsupervised Multitask Learners
+  - GPT-3: Language Models are Few-Shot Learners
+  - GPT-4技术报告
+- 多模态研究（2021-2024）
+  - CLIP: Learning Transferable Visual Models
+  - DALL·E系列论文
+  - Whisper: Robust Speech Recognition
+  - Sora技术文档
+- 对齐与安全论文
+  - InstructGPT: Training language models to follow instructions
+  - Constitutional AI对比研究
+  - 红队测试方法论
+- 技术突破点时间轴分析
+- 引用网络与影响力评估
+
+#### [第17章：技术架构与概念详解](chapter17.md)
+- Transformer架构深度解析
+  - Self-Attention机制
+  - Positional Encoding
+  - Layer Normalization
+  - 稀疏注意力优化
+- 训练技术栈
+  - 预训练范式
+  - 微调策略（SFT、RLHF、DPO）
+  - 分布式训练（数据并行、模型并行、流水线并行）
+  - 混合精度训练
+  - Gradient Checkpointing
+- 生成模型技术
+  - 自回归生成
+  - Diffusion Models原理
+  - VAE与VQ-VAE
+  - GAN架构演变
+- 优化算法
+  - Adam及其变体
+  - Learning Rate Scheduling
+  - Weight Decay与正则化
+- 推理优化技术
+  - KV Cache
+  - Flash Attention
+  - 量化（INT8、INT4）
+  - 模型蒸馏
+- 评估指标体系
+  - Perplexity
+  - BLEU、ROUGE
+  - Human Eval
+  - MMLU、GSM8K等基准
+- 安全技术术语
+  - 对抗样本
+  - 越狱攻击
+  - 内容过滤
+  - 水印技术
+
 ## 附录
 
-### [附录A：关键论文列表](appendix_a.md)
-- 按时间顺序的重要论文
-- 技术突破点分析
-- 引用关系图
-
-### [附录B：技术术语表](appendix_b.md)
-- 核心概念解释
-- 架构组件说明
-- 训练技术词汇
-
-### [附录C：时间线总览](appendix_c.md)
+### [附录A：时间线总览](appendix_a.md)
 ```
 2015 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2025
   │    │    │    │    │    │    │    │    │    │    │
@@ -275,7 +324,7 @@ Transformer      Zero-shot        In-context      Multimodal
      2016  2018  2019  2020   2021   2022   2023  2024  AGI?
 ```
 
-### [附录D：数据与基准测试](appendix_d.md)
+### [附录B：数据与基准测试](appendix_b.md)
 - 模型性能对比
 - 计算资源统计
 - 用户增长数据
