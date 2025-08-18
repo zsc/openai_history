@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>OpenAI 技术发展史：从理想到革命</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item active" >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">OpenAI 技术发展史：从理想到革命</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：前传与创立 (2010-2015)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：探索期 (2016-2017)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：转型期 (2018-2019)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：语言模型革命 (2020-2021)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：ChatGPT爆发 (2022)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：动荡与加速 (2023)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：多模态与智能体时代 (2024-2025)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：GPT系列演进史</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：RLHF与对齐技术 - 让AI理解人类意图</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：多模态革命</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：基础设施与工程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：安全与对齐研究</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：商业化与生态系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：竞争格局与技术军备竞赛</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：通向AGI之路</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：关键论文与技术里程碑</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：技术架构与概念详解</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="openai">OpenAI 技术发展史：从理想到革命</h1>
+<div class="codehilite"><pre><span></span><code>    ┌─────────────────────────────────────────────────────┐
+    │                                                     │
+    │            OpenAI: 2015-2025                        │
+    │    &quot;让人工智能造福全人类&quot;                            │
+    │                                                     │
+    │    从非营利研究到万亿参数模型                         │
+    │    从强化学习到ChatGPT革命                           │
+    │    从GPT-1到GPT-4及更远                             │
+    │                                                     │
+    └─────────────────────────────────────────────────────┘
+</code></pre></div>
+
+<h2 id="_1">目录概览</h2>
+<h3 id="_2">第一部分：编年史与关键人物</h3>
+<h4 id="1-2010-2015"><a href="chapter1.html">第1章：前传与创立 (2010-2015)</a></h4>
+<ul>
+<li>深度学习复兴：从AlexNet到创业潮</li>
+<li>关键人物早期轨迹</li>
+<li>Sam Altman：从YC到AI愿景，斯坦福辍学创业者</li>
+<li>Elon Musk：从PayPal到火星与AI忧虑</li>
+<li>Ilya Sutskever：从Hinton门生到深度学习先驱，AlexNet共同作者</li>
+<li>Greg Brockman：从Stripe CTO到OpenAI联合创始人</li>
+<li>Wojciech Zaremba：从波兰到Google Brain再到OpenAI</li>
+<li>John Schulman：从Berkeley博士到强化学习专家，TRPO/PPO算法发明者</li>
+<li>Andrej Karpathy：斯坦福博士，李飞飞学生，早期成员</li>
+<li>2015年12月：OpenAI成立，10亿美元承诺</li>
+</ul>
+<h4 id="2-2016-2017"><a href="chapter2.html">第2章：探索期 (2016-2017)</a></h4>
+<ul>
+<li>早期研究方向：强化学习、机器人、生成模型</li>
+<li>OpenAI Gym与Universe：开放研究平台</li>
+<li>关键论文与突破</li>
+<li>生成模型研究（InfoGAN, Improved GAN）</li>
+<li>强化学习进展（PPO算法，John Schulman主导）</li>
+<li>Dota 2项目启动：大规模强化学习实验</li>
+<li>Filip Wolski：核心工程师，强化学习基础设施</li>
+<li>人才聚集</li>
+<li>Alec Radford：GPT系列架构师，从小公司到OpenAI</li>
+<li>Dario Amodei：从Google Brain VP到OpenAI VP Research</li>
+<li>Xi Chen：生成模型研究，InfoGAN共同作者</li>
+</ul>
+<h4 id="3-2018-2019"><a href="chapter3.html">第3章：转型期 (2018-2019)</a></h4>
+<ul>
+<li>2018年6月：GPT-1发布（1.17亿参数）</li>
+<li>Alec Radford主导架构设计</li>
+<li>无监督预训练+有监督微调范式</li>
+<li>2019年2月：GPT-2发布（15亿参数）</li>
+<li>"太危险而不能发布"争议</li>
+<li>阶段性发布策略</li>
+<li>Jeffrey Wu：扩展性研究核心成员</li>
+<li>Rewon Child：Sparse Transformer发明者</li>
+<li>2019年3月：从非营利转为"有限营利"</li>
+<li>Microsoft 10亿美元投资</li>
+<li>结构性变革与使命平衡</li>
+<li>OpenAI Five：击败Dota 2世界冠军</li>
+<li>Christopher Berner：分布式系统架构师</li>
+<li>关键人物变动</li>
+<li>Elon Musk退出董事会</li>
+</ul>
+<h4 id="4-2020-2021"><a href="chapter4.html">第4章：语言模型革命 (2020-2021)</a></h4>
+<ul>
+<li>2020年6月：GPT-3发布（1750亿参数）</li>
+<li>Tom Brown领导，Scaling Laws论文第一作者</li>
+<li>Few-shot学习能力</li>
+<li>API商业化开始：Peter Welinder产品化</li>
+<li>应用生态爆发</li>
+<li>2021年1月：DALL·E发布</li>
+<li>Aditya Ramesh：主架构师，印度裔天才</li>
+<li>文本到图像生成突破</li>
+<li>CLIP模型：视觉-语言理解</li>
+<li>Codex与GitHub Copilot</li>
+<li>Wojciech Zaremba领导</li>
+<li>Mark Chen：共同作者，代码生成专家</li>
+<li>关键技术：Scaling Laws研究</li>
+<li>Jared Kaplan：Johns Hopkins教授，理论贡献</li>
+</ul>
+<h4 id="5chatgpt-2022"><a href="chapter5.html">第5章：ChatGPT爆发 (2022)</a></h4>
+<ul>
+<li>2022年11月30日：ChatGPT发布</li>
+<li>5天100万用户，2个月1亿用户</li>
+<li>InstructGPT与RLHF技术<ul>
+<li>Long Ouyang：InstructGPT第一作者，斯坦福博士</li>
+<li>Ryan Lowe：RLHF改进，加拿大籍</li>
+</ul>
+</li>
+<li>对话能力的质变</li>
+<li>产品团队：Liam Fedus、Barret Zoph参与优化</li>
+<li>DALL·E 2：图像生成新高度</li>
+<li>Aditya Ramesh继续领导</li>
+<li>Whisper：开源语音识别</li>
+<li>Alec Radford主导</li>
+<li>内部动荡：安全vs速度争论</li>
+<li>Jan Leike：安全团队负责人</li>
+</ul>
+<h4 id="6-2023"><a href="chapter6.html">第6章：动荡与加速 (2023)</a></h4>
+<ul>
+<li>GPT-4发布（2023年3月）</li>
+<li>多模态能力</li>
+<li>性能大幅提升</li>
+<li>安全性改进</li>
+<li>核心贡献者<ul>
+<li>雅各布·希尔顿（Jakob Hilton）：训练负责人</li>
+</ul>
+</li>
+<li>2023年11月：董事会危机</li>
+<li>Sam Altman被解雇与回归（11月17-21日）</li>
+<li>Ilya Sutskever的关键角色：从反对到支持</li>
+<li>董事会重组：Bret Taylor、Larry Summers加入</li>
+<li>Microsoft观察员席位</li>
+<li>员工集体威胁辞职：700+人联名信</li>
+<li>Mira Murati短暂担任临时CEO</li>
+<li>ChatGPT Plus与企业版</li>
+<li>产品负责人：Kevin Weil（前Instagram产品VP）</li>
+<li>GPTs与Assistants API</li>
+<li>罗根·基尔帕特里克（Logan Kilpatrick）：开发者关系</li>
+<li>竞争加剧</li>
+<li>Google Bard（Sundar Pichai紧急响应）</li>
+<li>Anthropic Claude（Dario Amodei、Daniela Amodei创立）</li>
+<li>中国玩家：百度文心、阿里通义、字节豆包</li>
+</ul>
+<h4 id="7-2024-2025"><a href="chapter7.html">第7章：多模态与智能体时代 (2024-2025)</a></h4>
+<ul>
+<li>GPT-4 Turbo与GPT-4o（2024年5月）</li>
+<li>全模态原生架构</li>
+<li>成本降低50%，速度提升2倍</li>
+<li>Sora：视频生成模型（2024年2月）</li>
+<li>Tim Brooks、Bill Peebles主导</li>
+<li>Voice模式：实时语音对话</li>
+<li>情感理解与表达</li>
+<li>O1模型：推理能力突破（2024年9月）</li>
+<li>链式思考内化</li>
+<li>数学奥赛级别能力</li>
+<li>智能体框架与工具使用</li>
+<li>Function Calling升级</li>
+<li>人才流动</li>
+<li>Andrej Karpathy离职创业（2024年2月）</li>
+<li>Ilya Sutskever离职创立SSI（2024年5月）</li>
+<li>Jan Leike加入Anthropic</li>
+<li>向AGI迈进：内部进展与外部猜测</li>
+<li>Q*项目传闻</li>
+<li>内部AGI评估标准</li>
+</ul>
+<h3 id="_3">第二部分：专题深度分析</h3>
+<h4 id="8gpt"><a href="chapter8.html">第8章：GPT系列演进史</a></h4>
+<div class="codehilite"><pre><span></span><code>GPT-1 (2018)  →  GPT-2 (2019)  →  GPT-3 (2020)  →  GPT-4 (2023)
+  117M              1.5B              175B            1.8T(?)
+   ↓                 ↓                 ↓                ↓
+Transformer      Zero-shot        In-context      Multimodal
+预训练范式        生成能力          学习能力         理解能力
+</code></pre></div>
+
+<ul>
+<li>架构演进：从Transformer到稀疏模型</li>
+<li>训练技术：数据、计算、优化器演进</li>
+<li>涌现能力分析</li>
+<li>技术细节对比表</li>
+</ul>
+<h4 id="9rlhf"><a href="chapter9.html">第9章：RLHF与对齐技术</a></h4>
+<ul>
+<li>从GPT到InstructGPT的跨越</li>
+<li>Long Ouyang：InstructGPT论文第一作者</li>
+<li>Daniel Ziegler：RLHF实现核心</li>
+<li>RLHF技术栈详解</li>
+<li>监督微调（SFT）：Liam Fedus优化</li>
+<li>奖励模型训练</li>
+<li>PPO优化：John Schulman原创算法</li>
+<li>人类反馈数据收集</li>
+<li>Constitutional AI vs RLHF对比</li>
+<li>安全对齐的技术挑战</li>
+</ul>
+<h4 id="10"><a href="chapter10.html">第10章：多模态革命</a></h4>
+<ul>
+<li>DALL·E系列：从VQ-VAE到Diffusion</li>
+<li>Aditya Ramesh：首席架构师</li>
+<li>CLIP：连接视觉与语言</li>
+<li>Alec Radford、Jong Wook Kim主导</li>
+<li>Whisper：端到端语音识别</li>
+<li>Sora：视频生成的突破</li>
+<li>Tim Brooks、Bill Peebles领导</li>
+<li>统一多模态模型架构</li>
+</ul>
+<h4 id="11"><a href="chapter11.html">第11章：基础设施与工程</a></h4>
+<div class="codehilite"><pre><span></span><code>┌─────────────────────────────────────────┐
+│          OpenAI Infrastructure          │
+├─────────────────────────────────────────┤
+│                                         │
+│  Training Cluster                       │
+│  ├── GPU: 25,000+ A100/H100            │
+│  ├── Network: InfiniBand               │
+│  └── Storage: Exabyte级                │
+│                                         │
+│  Serving Infrastructure                 │
+│  ├── Load Balancing                    │
+│  ├── Model Optimization                │
+│  └── Edge Deployment                   │
+│                                         │
+│  Data Pipeline                          │
+│  ├── Web Crawl: CommonCrawl+           │
+│  ├── Filtering &amp; Dedup                 │
+│  └── Quality Control                   │
+│                                         │
+└─────────────────────────────────────────┘
+</code></pre></div>
+
+<ul>
+<li>超大规模训练集群</li>
+<li>Greg Brockman：基础设施总架构</li>
+<li>Christopher Berner：Kubernetes大规模部署</li>
+<li>模型服务优化</li>
+<li>Evan Morikawa：工程经理</li>
+<li>数据工程pipeline</li>
+<li>Tom Brown：数据质量负责人</li>
+<li>成本与效率优化</li>
+</ul>
+<h4 id="12"><a href="chapter12.html">第12章：安全与对齐研究</a></h4>
+<ul>
+<li>AI安全理念演变</li>
+<li>Jan Leike：前安全负责人（后加入Anthropic）</li>
+<li>Ilya Sutskever：超级对齐发起人</li>
+<li>技术安全措施</li>
+<li>内容过滤</li>
+<li>红队测试</li>
+<li>监控系统</li>
+<li>超级对齐（Superalignment）团队（2023年7月成立）</li>
+<li>Ilya Sutskever、Jan Leike共同领导</li>
+<li>与Anthropic、DeepMind的理念对比</li>
+<li>Constitutional AI vs RLHF</li>
+<li>安全优先vs能力优先辩论</li>
+</ul>
+<h4 id="13"><a href="chapter13.html">第13章：商业化与生态系统</a></h4>
+<ul>
+<li>API经济：从研究到产品</li>
+<li>Peter Welinder：产品VP</li>
+<li>Rachel Lim：API产品经理</li>
+<li>定价策略演变</li>
+<li>Brad Lightcap：COO，商业策略</li>
+<li>开发者生态</li>
+<li>Logan Kilpatrick：开发者关系负责人</li>
+<li>企业应用案例</li>
+<li>Microsoft：Copilot集成</li>
+<li>Morgan Stanley：财务顾问AI</li>
+<li>与Microsoft的深度合作</li>
+<li>Kevin Scott：Microsoft CTO牵线</li>
+<li>100亿美元投资（2023年1月）</li>
+<li>Azure独家云服务商</li>
+</ul>
+<h4 id="14"><a href="chapter14.html">第14章：竞争格局与技术军备竞赛</a></h4>
+<p>| 公司 | 核心模型 | 技术特点 | 商业模式 |</p>
+<table>
+<thead>
+<tr>
+<th>公司</th>
+<th>核心模型</th>
+<th>技术特点</th>
+<th>商业模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI</td>
+<td>GPT系列</td>
+<td>RLHF、规模化</td>
+<td>API + 订阅</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>Claude</td>
+<td>Constitutional AI</td>
+<td>API + 企业</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>Gemini/PaLM</td>
+<td>多模态原生</td>
+<td>集成产品</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>LLaMA</td>
+<td>开源策略</td>
+<td>开源生态</td>
+</tr>
+<tr>
+<td>中国玩家</td>
+<td>百度文心等</td>
+<td>本土化</td>
+<td>多元化</td>
+</tr>
+</tbody>
+</table>
+<h4 id="15agi"><a href="chapter15.html">第15章：通向AGI之路</a></h4>
+<ul>
+<li>AGI定义与争议</li>
+<li>技术路线图</li>
+<li>规模化假说</li>
+<li>架构创新</li>
+<li>具身智能</li>
+<li>内部目标与时间表</li>
+<li>社会影响与治理挑战</li>
+</ul>
+<h4 id="16"><a href="chapter16.html">第16章：关键论文与技术里程碑</a></h4>
+<ul>
+<li>基础研究论文（2016-2018）</li>
+<li>Generative Adversarial Networks改进</li>
+<li>PPO算法论文</li>
+<li>Transformer在NLP的应用</li>
+<li>GPT系列论文（2018-2023）</li>
+<li>GPT-1: Improving Language Understanding</li>
+<li>GPT-2: Language Models are Unsupervised Multitask Learners</li>
+<li>GPT-3: Language Models are Few-Shot Learners</li>
+<li>GPT-4技术报告</li>
+<li>多模态研究（2021-2024）</li>
+<li>CLIP: Learning Transferable Visual Models</li>
+<li>DALL·E系列论文</li>
+<li>Whisper: Robust Speech Recognition</li>
+<li>Sora技术文档</li>
+<li>对齐与安全论文</li>
+<li>InstructGPT: Training language models to follow instructions</li>
+<li>Constitutional AI对比研究</li>
+<li>红队测试方法论</li>
+<li>技术突破点时间轴分析</li>
+<li>引用网络与影响力评估</li>
+</ul>
+<h4 id="17"><a href="chapter17.html">第17章：技术架构与概念详解</a></h4>
+<ul>
+<li>Transformer架构深度解析</li>
+<li>Self-Attention机制</li>
+<li>Positional Encoding</li>
+<li>Layer Normalization</li>
+<li>稀疏注意力优化</li>
+<li>训练技术栈</li>
+<li>预训练范式</li>
+<li>微调策略（SFT、RLHF、DPO）</li>
+<li>分布式训练（数据并行、模型并行、流水线并行）</li>
+<li>混合精度训练</li>
+<li>Gradient Checkpointing</li>
+<li>生成模型技术</li>
+<li>自回归生成</li>
+<li>Diffusion Models原理</li>
+<li>VAE与VQ-VAE</li>
+<li>GAN架构演变</li>
+<li>优化算法</li>
+<li>Adam及其变体</li>
+<li>Learning Rate Scheduling</li>
+<li>Weight Decay与正则化</li>
+<li>推理优化技术</li>
+<li>KV Cache</li>
+<li>Flash Attention</li>
+<li>量化（INT8、INT4）</li>
+<li>模型蒸馏</li>
+<li>评估指标体系</li>
+<li>Perplexity</li>
+<li>BLEU、ROUGE</li>
+<li>Human Eval</li>
+<li>MMLU、GSM8K等基准</li>
+<li>安全技术术语</li>
+<li>对抗样本</li>
+<li>越狱攻击</li>
+<li>内容过滤</li>
+<li>水印技术</li>
+</ul>
+<h2 id="_4">附录</h2>
+<h3 id="a"><a href="appendix_a.html">附录A：时间线总览</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="mf">2015</span><span class="w"> </span><span class="err">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span><span class="w"> </span><span class="mf">2025</span>
+<span class="w">  </span><span class="err">│</span><span class="w">    </span><span class="err">│</span><span class="w">    </span><span class="err">│</span><span class="w">    </span><span class="err">│</span><span class="w">    </span><span class="err">│</span><span class="w">    </span><span class="err">│</span><span class="w">    </span><span class="err">│</span><span class="w">    </span><span class="err">│</span><span class="w">    </span><span class="err">│</span><span class="w">    </span><span class="err">│</span><span class="w">    </span><span class="err">│</span>
+<span class="w">  </span><span class="err">▼</span><span class="w">    </span><span class="err">▼</span><span class="w">    </span><span class="err">▼</span><span class="w">    </span><span class="err">▼</span><span class="w">    </span><span class="err">▼</span><span class="w">    </span><span class="err">▼</span><span class="w">    </span><span class="err">▼</span><span class="w">    </span><span class="err">▼</span><span class="w">    </span><span class="err">▼</span><span class="w">    </span><span class="err">▼</span><span class="w">    </span><span class="err">▼</span>
+<span class="n">成立</span><span class="w">  </span><span class="n">Gym</span><span class="w">  </span><span class="n">GPT</span><span class="o">-</span><span class="mf">1</span><span class="w"> </span><span class="n">GPT</span><span class="o">-</span><span class="mf">2</span><span class="w"> </span><span class="n">GPT</span><span class="o">-</span><span class="mf">3</span><span class="w">  </span><span class="n">DALL</span><span class="o">-</span><span class="n">E</span><span class="w"> </span><span class="n">ChatGPT</span><span class="w"> </span><span class="n">GPT</span><span class="o">-</span><span class="mf">4</span><span class="w">  </span><span class="n">Sora</span><span class="w">  </span><span class="err">?</span>
+<span class="w">     </span><span class="mf">2016</span><span class="w">  </span><span class="mf">2018</span><span class="w">  </span><span class="mf">2019</span><span class="w">  </span><span class="mf">2020</span><span class="w">   </span><span class="mf">2021</span><span class="w">   </span><span class="mf">2022</span><span class="w">   </span><span class="mf">2023</span><span class="w">  </span><span class="mf">2024</span><span class="w">  </span><span class="n">AGI</span><span class="err">?</span>
+</code></pre></div>
+
+<h3 id="b"><a href="appendix_b.html">附录B：数据与基准测试</a></h3>
+<ul>
+<li>模型性能对比</li>
+<li>计算资源统计</li>
+<li>用户增长数据</li>
+<li>行业影响力指标</li>
+</ul>
+<hr />
+<p><em>本文档持续更新中，记录OpenAI如何从一个理想主义研究组织，成长为引领AI革命的技术巨头。</em></p>
+<p><strong>阅读指南</strong>：</p>
+<ul>
+<li>工程师读者：建议从第8-11章技术分析开始</li>
+<li>历史爱好者：建议按编年史顺序阅读</li>
+<li>产品经理：重点关注第5、6、13章</li>
+<li>研究人员：聚焦第8、9、10、12章</li>
+</ul>
+<p><strong>最后更新</strong>：2025年1月</p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link next">第1章：前传与创立 (2010-2015) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
