@@ -214,11 +214,16 @@
 <h4 id="infogan-20166">InfoGAN (2016年6月)</h4>
 <p><strong>论文</strong>: "InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets"
 <strong>作者</strong>: Xi Chen, Yan Duan, Rein Houthooft, John Schulman, Ilya Sutskever, Pieter Abbeel
-<strong>核心贡献</strong>:</p>
+<strong>发表会议</strong>: NIPS 2016</p>
+<p><strong>研究背景</strong>:
+生成对抗网络虽然能生成高质量样本，但生成过程完全不可控。传统GAN的隐变量z是完全纠缠的，无法控制生成样本的特定属性。InfoGAN通过信息论方法解决了这个问题。</p>
+<p><strong>核心贡献</strong>:</p>
 <ul>
 <li>引入互信息最大化，实现无监督的可解释特征学习</li>
 <li>能够自动发现数据中的语义结构</li>
 <li>在MNIST上发现数字旋转、宽度等解纠缠表示</li>
+<li>在3D人脸数据集上发现姿态、光照、表情等因素</li>
+<li>在CelebA上发现发型、眼镜、性别等属性</li>
 </ul>
 <p><strong>技术创新</strong>:</p>
 <div class="codehilite"><pre><span></span><code><span class="err">标准</span><span class="n">GAN</span><span class="o">:</span><span class="w">  </span><span class="n">G</span><span class="o">(</span><span class="n">z</span><span class="o">)</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">x</span>
@@ -227,43 +232,274 @@
 
 <span class="err">目标函数</span><span class="o">:</span><span class="w"> </span><span class="n">L_InfoGAN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">L_GAN</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="err">λ</span><span class="n">I</span><span class="o">(</span><span class="n">c</span><span class="o">;</span><span class="w"> </span><span class="n">G</span><span class="o">(</span><span class="n">z</span><span class="o">,</span><span class="n">c</span><span class="o">))</span>
 <span class="w">         </span><span class="err">互信息正则化项促使</span><span class="n">c捕获语义信息</span>
+
+<span class="err">互信息下界推导</span><span class="o">:</span>
+<span class="n">I</span><span class="o">(</span><span class="n">c</span><span class="o">;</span><span class="w"> </span><span class="n">G</span><span class="o">(</span><span class="n">z</span><span class="o">,</span><span class="n">c</span><span class="o">))</span><span class="w"> </span><span class="err">≥</span><span class="w"> </span><span class="n">E</span><span class="o">[</span><span class="n">log</span><span class="w"> </span><span class="n">Q</span><span class="o">(</span><span class="n">c</span><span class="o">|</span><span class="n">x</span><span class="o">)]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">H</span><span class="o">(</span><span class="n">c</span><span class="o">)</span>
+<span class="err">其中</span><span class="n">Q是后验近似网络</span>
 </code></pre></div>
 
-<h4 id="improved-techniques-for-training-gans-20166">Improved Techniques for Training GANs (2016年6月)</h4>
-<p><strong>作者</strong>: Tim Salimans, Ian Goodfellow, Wojciech Zaremba等
-<strong>核心贡献</strong>:</p>
+<p><strong>实验结果详解</strong>:</p>
+<ol>
+<li>
+<p><strong>MNIST数字生成</strong>：
+   - 离散码c1：控制数字类别(0-9)
+   - 连续码c2：控制数字旋转角度(-15°到+15°)
+   - 连续码c3：控制笔画宽度</p>
+</li>
+<li>
+<p><strong>3D椅子生成</strong>：
+   - 发现了宽度、旋转、腿部样式等因素
+   - 完全无监督，没有任何标签</p>
+</li>
+<li>
+<p><strong>人脸生成(CelebA)</strong>：
+   - 发现姿态、光照、背景变化
+   - 性别、发型、面部表情等高级语义</p>
+</li>
+</ol>
+<p><strong>影响与后续</strong>:</p>
 <ul>
-<li>Feature matching：匹配中间层特征而非原始像素</li>
-<li>Minibatch discrimination：解决mode collapse问题</li>
-<li>Historical averaging：稳定训练过程</li>
-<li>半监督学习：GAN用于分类任务</li>
+<li>启发了β-VAE等解纠缠表示学习方法</li>
+<li>影响了可控生成模型的发展方向</li>
+<li>在StyleGAN等后续工作中得到应用</li>
 </ul>
-<p><strong>影响力</strong>: 引用3000+次，成为GAN训练的标准技巧</p>
+<h4 id="improved-techniques-for-training-gans-20166">Improved Techniques for Training GANs (2016年6月)</h4>
+<p><strong>论文</strong>: "Improved Techniques for Training GANs"
+<strong>作者</strong>: Tim Salimans, Ian Goodfellow, Wojciech Zaremba, Vicki Cheung, Alec Radford, Xi Chen
+<strong>发表会议</strong>: NIPS 2016</p>
+<p><strong>问题背景</strong>:
+GAN训练极不稳定，常见问题包括：</p>
+<ul>
+<li>Mode collapse：生成器只产生少数几种样本</li>
+<li>训练不收敛：生成器和判别器陷入振荡</li>
+<li>生成质量评估困难：缺乏客观指标</li>
+</ul>
+<p><strong>核心贡献与技术细节</strong>:</p>
+<ol>
+<li><strong>Feature Matching</strong>:</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="err">传统</span><span class="n">GAN损失</span><span class="o">:</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E</span><span class="o">[</span><span class="n">log</span><span class="w"> </span><span class="n">D</span><span class="o">(</span><span class="n">x</span><span class="o">)]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">E</span><span class="o">[</span><span class="n">log</span><span class="o">(</span><span class="mi">1</span><span class="o">-</span><span class="n">D</span><span class="o">(</span><span class="n">G</span><span class="o">(</span><span class="n">z</span><span class="o">)))]</span>
+
+<span class="n">Feature</span><span class="w"> </span><span class="n">Matching</span><span class="o">:</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">||</span><span class="n">E_x</span><span class="o">[</span><span class="n">f</span><span class="o">(</span><span class="n">x</span><span class="o">)]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">E_z</span><span class="o">[</span><span class="n">f</span><span class="o">(</span><span class="n">G</span><span class="o">(</span><span class="n">z</span><span class="o">))]||</span><span class="err">²</span>
+<span class="err">其中</span><span class="n">f</span><span class="o">(</span><span class="n">x</span><span class="o">)</span><span class="err">是判别器中间层特征</span>
+
+<span class="err">效果：防止生成器过拟合当前判别器</span>
+</code></pre></div>
+
+<ol start="2">
+<li><strong>Minibatch Discrimination</strong>:</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>计算minibatch中样本间的相似度矩阵
+将相似度信息加入判别器
+
+M_i = f(x_i) ∈ R^(A×B×C)
+o(x_i) = Σ_j exp(-||M_i - M_j||) ∈ R^B
+
+效果：让判别器检测mode collapse
+</code></pre></div>
+
+<ol start="3">
+<li><strong>Historical Averaging</strong>:</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>L = L_GAN + θ||θ - 1/t Σ_{i=1}^t θ_i||²
+
+对参数的历史平均值进行正则化
+效果：稳定训练动态
+</code></pre></div>
+
+<ol start="4">
+<li>
+<p><strong>单侧标签平滑(One-sided Label Smoothing)</strong>:
+   - 将正样本标签从1改为0.9
+   - 防止判别器过于自信
+   - 提升生成质量</p>
+</li>
+<li>
+<p><strong>虚拟批归一化(Virtual Batch Normalization)</strong>:
+   - 使用固定的参考batch计算统计量
+   - 避免minibatch内样本相互影响
+   - 计算成本较高但效果显著</p>
+</li>
+</ol>
+<p><strong>半监督学习创新</strong>:</p>
+<div class="codehilite"><pre><span></span><code>判别器输出K+1类：
+
+<span class="k">-</span> K个真实类别
+<span class="k">-</span> 1个&quot;假&quot;类别
+
+损失函数:
+L_supervised = -E[log p(y|x, y&lt;K+1)]
+L_unsupervised = -E[log(1-p(y=K+1|x))] + E[log p(y=K+1|G(z))]
+</code></pre></div>
+
+<p><strong>实验成果</strong>:</p>
+<ul>
+<li>MNIST半监督学习：仅用100个标签达到99.14%准确率</li>
+<li>CIFAR-10半监督：4000个标签达到81.37%准确率</li>
+<li>ImageNet生成：首次生成可识别的128×128图像</li>
+<li>Inception Score提出：自动评估生成质量的指标</li>
+</ul>
+<p><strong>长远影响</strong>:</p>
+<ul>
+<li>这些技巧成为后续GAN研究的标准baseline</li>
+<li>Spectral Normalization等技术的理论基础</li>
+<li>推动了BigGAN、StyleGAN等突破性工作</li>
+<li>引用超过3000次，深刻影响了生成模型领域</li>
+</ul>
 <h3 id="12">1.2 强化学习算法突破</h3>
 <h4 id="ppo-20177">PPO算法 (2017年7月)</h4>
 <p><strong>论文</strong>: "Proximal Policy Optimization Algorithms"
 <strong>作者</strong>: John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov
-<strong>核心贡献</strong>:</p>
+<strong>发表</strong>: arXiv预印本，后成为深度强化学习标准</p>
+<p><strong>研究动机</strong>:
+TRPO（Trust Region Policy Optimization）虽然理论优雅且性能稳定，但实现复杂，需要计算Fisher信息矩阵和共轭梯度，计算成本高。PPO旨在保持TRPO的优点同时大幅简化实现。</p>
+<p><strong>核心贡献</strong>:</p>
 <ul>
 <li>简化TRPO算法，保持性能的同时大幅提升效率</li>
 <li>Clipped objective：防止策略更新过大</li>
 <li>成为OpenAI后续项目（Dota 2、GPT微调）的核心算法</li>
+<li>实现简单，仅需标准梯度下降</li>
 </ul>
-<p><strong>算法核心</strong>:</p>
+<p><strong>算法详细解析</strong>:</p>
+<ol>
+<li><strong>Clipped Surrogate Objective</strong>:</li>
+</ol>
 <div class="codehilite"><pre><span></span><code>L^CLIP(θ) = E[min(r_t(θ)A_t, clip(r_t(θ), 1-ε, 1+ε)A_t)]
 
 其中:
 
 <span class="k">-</span> r_t(θ) = π_θ(a_t|s_t) / π_θ_old(a_t|s_t) 是概率比
-<span class="k">-</span> A_t 是优势函数
-<span class="k">-</span> ε 是裁剪参数（通常0.2）
+<span class="k">-</span> A_t 是优势函数估计
+<span class="k">-</span> ε 是裁剪参数（通常0.1-0.2）
+
+裁剪机制解释:
+
+<span class="k">-</span> 当A_t &gt; 0（好的动作）：限制r_t不超过1+ε
+<span class="k">-</span> 当A_t &lt; 0（坏的动作）：限制r_t不低于1-ε
+<span class="k">-</span> 防止单次更新过大导致性能崩溃
 </code></pre></div>
 
+<ol start="2">
+<li><strong>优势函数估计(GAE)</strong>:</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>A_t = δ_t + (γλ)δ_{t+1} + (γλ)²δ_{t+2} + ...
+
+其中:
+δ_t = r_t + γV(s_{t+1}) - V(s_t)
+γ: 折扣因子
+λ: GAE参数，平衡偏差和方差
+</code></pre></div>
+
+<ol start="3">
+<li><strong>完整损失函数</strong>:</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>L(θ) = E[L^CLIP(θ) - c₁L^VF(θ) + c₂S[π_θ](s)]
+
+<span class="k">-</span> L^CLIP: 策略损失
+<span class="k">-</span> L^VF: 价值函数损失（MSE）
+<span class="k">-</span> S: 熵正则化，鼓励探索
+<span class="k">-</span> c₁, c₂: 系数（典型值0.5, 0.01）
+</code></pre></div>
+
+<p><strong>实现细节</strong>:</p>
+<ol>
+<li>
+<p><strong>数据收集</strong>：
+   - 运行当前策略收集T步数据
+   - 计算优势估计
+   - 多个epoch更新（通常3-10次）</p>
+</li>
+<li>
+<p><strong>超参数设置</strong>：</p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>典型配置:
+
+- ε (clip): 0.2
+- γ (discount): 0.99
+- λ (GAE): 0.95
+- Learning rate: 3e-4
+- Batch size: 64-4096
+- Epochs: 3-10
+</code></pre></div>
+
+<p><strong>性能对比实验</strong>:</p>
+<p>| 环境 | PPO | TRPO | A2C | 训练时间比 |</p>
+<table>
+<thead>
+<tr>
+<th>环境</th>
+<th>PPO</th>
+<th>TRPO</th>
+<th>A2C</th>
+<th>训练时间比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hopper-v1</td>
+<td>2330±120</td>
+<td>2418±73</td>
+<td>1670±440</td>
+<td>1:3.5:0.8</td>
+</tr>
+<tr>
+<td>Walker2d-v1</td>
+<td>3424±340</td>
+<td>3519±66</td>
+<td>1290±280</td>
+<td>1:3.8:0.7</td>
+</tr>
+<tr>
+<td>Humanoid-v1</td>
+<td>2190±490</td>
+<td>1885±600</td>
+<td>506±120</td>
+<td>1:4.2:0.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>在OpenAI项目中的应用</strong>:</p>
+<ol>
+<li>
+<p><strong>OpenAI Five (Dota 2)</strong>:
+   - 180天训练，使用PPO
+   - 128,000 CPU cores + 256 GPUs
+   - 每天相当于180年游戏时间</p>
+</li>
+<li>
+<p><strong>ChatGPT/GPT-4的RLHF</strong>:</p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>人类反馈 → 奖励模型 → PPO微调
+
+关键改进:
+
+- KL散度约束：防止偏离预训练分布
+- 奖励归一化：稳定训练
+- PPO-ptx：混合预训练损失
+</code></pre></div>
+
+<ol start="3">
+<li><strong>机器人控制</strong>:
+   - 灵巧手操作魔方
+   - Sim-to-real迁移
+   - 结合域随机化</li>
+</ol>
+<p><strong>算法变体与改进</strong>:</p>
+<ul>
+<li>PPO-penalty：使用KL惩罚代替裁剪</li>
+<li>PPO2：OpenAI Baselines的优化实现</li>
+<li>IMPALA-style PPO：分布式异步版本</li>
+<li>PPO-DAAC：自适应裁剪参数</li>
+</ul>
 <p><strong>实际影响</strong>:</p>
 <ul>
-<li>被广泛应用于游戏AI、机器人控制</li>
+<li>被广泛应用于游戏AI、机器人控制、NLP微调</li>
 <li>ChatGPT的RLHF训练核心算法</li>
 <li>引用超过15000次，RL领域最流行算法之一</li>
+<li>成为强化学习入门的首选算法</li>
+<li>Stable Baselines3、RLlib等框架的默认算法</li>
 </ul>
 <h3 id="13">1.3 机器人学习研究</h3>
 <h4 id="domain-randomization-201710">Domain Randomization (2017年10月)</h4>
@@ -286,62 +522,356 @@
 <h3 id="21-gpt-1-20186">2.1 GPT-1: 预训练范式的确立 (2018年6月)</h3>
 <p><strong>论文</strong>: "Improving Language Understanding by Generative Pre-Training"
 <strong>作者</strong>: Alec Radford, Karthik Narasimhan, Tim Salimans, Ilya Sutskever
-<strong>模型规模</strong>: 1.17亿参数</p>
+<strong>模型规模</strong>: 1.17亿参数
+<strong>发表</strong>: OpenAI技术报告，后被ICML 2018工作坊接收</p>
+<p><strong>历史背景</strong>:
+2018年的NLP领域仍然被任务特定模型主导。每个任务需要设计专门架构，收集大量标注数据。虽然Word2Vec和GloVe提供了预训练词向量，但无法捕捉上下文信息。ELMo刚刚提出上下文化表示，但仍依赖双向LSTM。</p>
 <p><strong>核心创新</strong>:</p>
 <ol>
-<li>
-<p><strong>两阶段训练范式</strong>：
-   - 无监督预训练：在大规模文本上训练语言模型
-   - 有监督微调：在特定任务上fine-tune</p>
-</li>
-<li>
-<p><strong>统一架构</strong>：</p>
-</li>
+<li><strong>两阶段训练范式</strong>：</li>
 </ol>
-<div class="codehilite"><pre><span></span><code><span class="err">预训练目标</span><span class="o">:</span><span class="w"> </span><span class="n">L_1</span><span class="o">(</span><span class="n">U</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">Σ</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="n">u_i</span><span class="o">|</span><span class="n">u_</span><span class="o">{</span><span class="n">i</span><span class="o">-</span><span class="n">k</span><span class="o">},...,</span><span class="n">u_</span><span class="o">{</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="o">};</span><span class="err">Θ</span><span class="o">)</span>
-<span class="err">微调目标</span><span class="o">:</span><span class="w"> </span><span class="n">L_2</span><span class="o">(</span><span class="n">C</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">Σ</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="n">y</span><span class="o">|</span><span class="n">x</span><span class="o">^</span><span class="mi">1</span><span class="o">,...,</span><span class="n">x</span><span class="o">^</span><span class="n">m</span><span class="o">)</span>
-<span class="err">联合目标</span><span class="o">:</span><span class="w"> </span><span class="n">L_3</span><span class="o">(</span><span class="n">C</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">L_2</span><span class="o">(</span><span class="n">C</span><span class="o">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="err">λ</span><span class="o">*</span><span class="n">L_1</span><span class="o">(</span><span class="n">C</span><span class="o">)</span>
+<div class="codehilite"><pre><span></span><code><span class="err">阶段</span><span class="mi">1</span><span class="o">:</span><span class="w"> </span><span class="err">无监督预训练</span>
+
+<span class="o">-</span><span class="w"> </span><span class="err">数据：</span><span class="n">BookCorpus</span><span class="w"> </span><span class="o">(</span><span class="mi">7000</span><span class="o">+</span><span class="err">未发表书籍，</span><span class="mi">800</span><span class="n">M词</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="err">目标：最大化似然概率</span><span class="w"> </span><span class="n">L_1</span><span class="o">(</span><span class="n">U</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">Σ</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="n">u_i</span><span class="o">|</span><span class="n">u_</span><span class="o">{</span><span class="n">i</span><span class="o">-</span><span class="n">k</span><span class="o">},...,</span><span class="n">u_</span><span class="o">{</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="o">};</span><span class="err">Θ</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="err">窗口大小：</span><span class="n">k</span><span class="o">=</span><span class="mi">512</span><span class="w"> </span><span class="n">tokens</span>
+
+<span class="err">阶段</span><span class="mi">2</span><span class="o">:</span><span class="w"> </span><span class="err">有监督微调</span>
+
+<span class="o">-</span><span class="w"> </span><span class="err">任务特定数据集</span>
+<span class="o">-</span><span class="w"> </span><span class="err">微调目标：</span><span class="n">L_2</span><span class="o">(</span><span class="n">C</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">Σ</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="n">y</span><span class="o">|</span><span class="n">x</span><span class="o">^</span><span class="mi">1</span><span class="o">,...,</span><span class="n">x</span><span class="o">^</span><span class="n">m</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="err">联合目标：</span><span class="n">L_3</span><span class="o">(</span><span class="n">C</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">L_2</span><span class="o">(</span><span class="n">C</span><span class="o">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="err">λ</span><span class="o">*</span><span class="n">L_1</span><span class="o">(</span><span class="n">C</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="err">λ</span><span class="o">=</span><span class="mf">0.5</span><span class="err">，保持语言建模能力</span>
+</code></pre></div>
+
+<ol start="2">
+<li><strong>Transformer解码器架构</strong>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>模型配置:
+
+- 12层Transformer blocks
+- 768维隐藏状态
+- 12个注意力头
+- 3072维前馈网络
+- 位置编码：可学习
+- 激活函数：GELU
+- 总参数：1.17亿
+
+与BERT对比:
+
+- GPT: 单向自回归
+- BERT: 双向Masked LM (几个月后发布)
 </code></pre></div>
 
 <ol start="3">
-<li><strong>实验结果</strong>：
-   - 在12个NLP任务中9个达到SOTA
-   - 证明了预训练的有效性</li>
+<li><strong>输入表示设计</strong>：</li>
 </ol>
+<div class="codehilite"><pre><span></span><code><span class="nl">不同任务的输入格式</span><span class="p">:</span>
+
+<span class="nl">分类</span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">Start</span><span class="o">]</span><span class="w"> </span><span class="nc">Text</span><span class="w"> </span><span class="o">[</span><span class="n">Extract</span><span class="o">]</span>
+<span class="nl">蕴含</span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">Start</span><span class="o">]</span><span class="w"> </span><span class="n">Premise</span><span class="w"> </span><span class="o">[</span><span class="n">Delim</span><span class="o">]</span><span class="w"> </span><span class="n">Hypothesis</span><span class="w"> </span><span class="o">[</span><span class="n">Extract</span><span class="o">]</span>
+<span class="nl">相似度</span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">Start</span><span class="o">]</span><span class="w"> </span><span class="n">Text1</span><span class="w"> </span><span class="o">[</span><span class="n">Delim</span><span class="o">]</span><span class="w"> </span><span class="n">Text2</span><span class="w"> </span><span class="o">[</span><span class="n">Extract</span><span class="o">]</span>
+<span class="nl">问答</span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">Start</span><span class="o">]</span><span class="w"> </span><span class="n">Context</span><span class="w"> </span><span class="o">[</span><span class="n">Delim</span><span class="o">]</span><span class="w"> </span><span class="n">Question</span><span class="w"> </span><span class="o">[</span><span class="n">Extract</span><span class="o">]</span>
+
+<span class="n">特殊标记词嵌入随机初始化</span>
+</code></pre></div>
+
+<p><strong>训练细节</strong>:</p>
+<ul>
+<li>优化器：Adam (β₁=0.9, β₂=0.999)</li>
+<li>学习率：2.5e-4，线性warmup</li>
+<li>Batch size: 64</li>
+<li>Epochs: 100 (预训练), 3 (微调)</li>
+<li>Dropout: 0.1</li>
+<li>L2正则化：0.01</li>
+<li>训练时间：8块P100 GPU上30天</li>
+</ul>
+<p><strong>实验结果详解</strong>：</p>
+<p>| 任务 | 数据集 | GPT | 之前SOTA | 提升 |</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>数据集</th>
+<th>GPT</th>
+<th>之前SOTA</th>
+<th>提升</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然语言推理</td>
+<td>SNLI</td>
+<td>89.9%</td>
+<td>88.6%</td>
+<td>+1.3%</td>
+</tr>
+<tr>
+<td>问答</td>
+<td>RACE</td>
+<td>59.0%</td>
+<td>53.3%</td>
+<td>+5.7%</td>
+</tr>
+<tr>
+<td>语义相似度</td>
+<td>STS-B</td>
+<td>82.0%</td>
+<td>75.0%</td>
+<td>+7.0%</td>
+</tr>
+<tr>
+<td>文本分类</td>
+<td>SST-2</td>
+<td>91.3%</td>
+<td>90.2%</td>
+<td>+1.1%</td>
+</tr>
+<tr>
+<td>指代消解</td>
+<td>WSC</td>
+<td>62.3%</td>
+<td>59.1%</td>
+<td>+3.2%</td>
+</tr>
+</tbody>
+</table>
+<p>12个任务中9个达到SOTA，平均提升5.8%</p>
+<p><strong>消融实验分析</strong>:</p>
+<ol>
+<li>
+<p><strong>预训练的作用</strong>：
+   - 无预训练：性能下降14.8%
+   - 证明预训练是关键</p>
+</li>
+<li>
+<p><strong>辅助目标的作用</strong>：
+   - 去掉语言建模辅助损失：-0.8%
+   - 有助于泛化</p>
+</li>
+<li>
+<p><strong>Transformer vs LSTM</strong>：
+   - LSTM预训练：性能下降5.6%
+   - Transformer更适合迁移学习</p>
+</li>
+</ol>
+<p><strong>深远影响</strong>:</p>
+<ol>
+<li>
+<p><strong>范式转变</strong>：
+   - 结束了任务特定架构时代
+   - 开启“预训练+微调”范式
+   - 启发了BERT、RoBERTa、T5等后续工作</p>
+</li>
+<li>
+<p><strong>技术贡献</strong>：
+   - 验证Transformer在NLP中的潜力
+   - 证明无监督预训练的有效性
+   - 引入任务无关的通用架构</p>
+</li>
+<li>
+<p><strong>局限性</strong>：
+   - 单向模型，无法利用右侧上下文
+   - 需要任务特定的微调
+   - 模型规模相对较小</p>
+</li>
+</ol>
+<p><strong>后续发展</strong>：</p>
+<ul>
+<li>4个月后，Google发布BERT，采用双向预训练</li>
+<li>GPT-2放弃微调，探索zero-shot能力</li>
+<li>GPT-3进一步推进few-shot学习</li>
+</ul>
 <h3 id="22-gpt-2-20192">2.2 GPT-2: 零样本能力的展现 (2019年2月)</h3>
 <p><strong>论文</strong>: "Language Models are Unsupervised Multitask Learners"
 <strong>作者</strong>: Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever
-<strong>模型规模</strong>: 15亿参数</p>
+<strong>模型规模</strong>: 15亿参数（最大版本）</p>
+<p><strong>核心理念转变</strong>:
+GPT-2的核心洞察是：足够大的语言模型可以在不需要显式监督的情况下学会执行任务。通过预测下一个词，模型隐式地学习了翻译、总结、问答等能力。</p>
 <p><strong>关键发现</strong>:</p>
 <ol>
-<li>
-<p><strong>零样本任务迁移</strong>：
-   - 无需微调即可执行多种任务
-   - "任务即提示"的范式雏形</p>
-</li>
-<li>
-<p><strong>规模效应</strong>：</p>
-</li>
+<li><strong>零样本任务迁移</strong>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="nl">传统方法</span><span class="p">:</span><span class="w"> </span><span class="n">预训练</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">任务特定微调</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">预测</span>
+<span class="n">GPT</span><span class="o">-</span><span class="mi">2</span><span class="nl">方法</span><span class="p">:</span><span class="w"> </span><span class="n">预训练</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">直接预测</span>
+
+<span class="nl">任务描述方式</span><span class="p">:</span>
+<span class="nl">翻译</span><span class="p">:</span><span class="w"> </span><span class="ss">&quot;translate to French: [text] =&quot;</span>
+<span class="nl">总结</span><span class="p">:</span><span class="w"> </span><span class="ss">&quot;TL;DR:&quot;</span>
+<span class="nl">问答</span><span class="p">:</span><span class="w"> </span><span class="ss">&quot;Q: [question]\nA:&quot;</span>
+
+<span class="n">模型通过上下文理解任务</span>
+</code></pre></div>
+
+<ol start="2">
+<li><strong>规模效应详解</strong>：</li>
 </ol>
 <div class="codehilite"><pre><span></span><code><span class="err">模型版本对比</span><span class="o">:</span>
-<span class="n">GPT</span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="n">Small</span><span class="o">:</span><span class="w">   </span><span class="mi">117</span><span class="n">M参数</span>
-<span class="n">GPT</span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="n">Medium</span><span class="o">:</span><span class="w">  </span><span class="mi">345</span><span class="n">M参数</span>
-<span class="n">GPT</span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="n">Large</span><span class="o">:</span><span class="w">   </span><span class="mi">774</span><span class="n">M参数</span>
-<span class="n">GPT</span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="n">XL</span><span class="o">:</span><span class="w">      </span><span class="mf">1.5</span><span class="n">B参数</span>
 
-<span class="err">性能随规模对数线性增长</span>
+<span class="err">名称</span><span class="w">        </span><span class="err">参数量</span><span class="w">   </span><span class="err">层数</span><span class="w">  </span><span class="err">隐藏维度</span><span class="w">  </span><span class="err">头数</span><span class="w">  </span><span class="err">上下文长度</span>
+<span class="n">GPT</span><span class="o">-</span><span class="mi">2</span><span class="o">-</span><span class="n">Small</span><span class="w">   </span><span class="mi">117</span><span class="n">M</span><span class="w">    </span><span class="mi">12</span><span class="w">     </span><span class="mi">768</span><span class="w">      </span><span class="mi">12</span><span class="w">     </span><span class="mi">1024</span>
+<span class="n">GPT</span><span class="o">-</span><span class="mi">2</span><span class="o">-</span><span class="n">Medium</span><span class="w">  </span><span class="mi">345</span><span class="n">M</span><span class="w">    </span><span class="mi">24</span><span class="w">     </span><span class="mi">1024</span><span class="w">     </span><span class="mi">16</span><span class="w">     </span><span class="mi">1024</span>
+<span class="n">GPT</span><span class="o">-</span><span class="mi">2</span><span class="o">-</span><span class="n">Large</span><span class="w">   </span><span class="mi">774</span><span class="n">M</span><span class="w">    </span><span class="mi">36</span><span class="w">     </span><span class="mi">1280</span><span class="w">     </span><span class="mi">20</span><span class="w">     </span><span class="mi">1024</span>
+<span class="n">GPT</span><span class="o">-</span><span class="mi">2</span><span class="o">-</span><span class="n">XL</span><span class="w">      </span><span class="mf">1.5</span><span class="n">B</span><span class="w">    </span><span class="mi">48</span><span class="w">     </span><span class="mi">1600</span><span class="w">     </span><span class="mi">25</span><span class="w">     </span><span class="mi">1024</span>
+
+<span class="err">性能随规模变化</span><span class="o">:</span>
+
+<span class="o">-</span><span class="w"> </span><span class="n">Perplexity呈幂律下降</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Zero</span><span class="o">-</span><span class="n">shot任务性能持续提升</span>
+<span class="o">-</span><span class="w"> </span><span class="err">首次观察到清晰的</span><span class="n">scaling</span><span class="w"> </span><span class="n">law</span>
 </code></pre></div>
 
 <ol start="3">
-<li><strong>WebText数据集</strong>：
-   - 800万网页，40GB文本
-   - Reddit高质量链接筛选
-   - 开启了数据质量的重视</li>
+<li><strong>WebText数据集构建</strong>：</li>
 </ol>
-<p><strong>社会影响</strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="err">数据收集流程</span><span class="o">:</span>
+
+<span class="mi">1</span><span class="o">.</span><span class="w"> </span><span class="err">抓取</span><span class="n">Reddit所有出站链接</span><span class="w"> </span><span class="o">(</span><span class="mi">2005</span><span class="o">-</span><span class="mi">2017</span><span class="o">)</span>
+<span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="err">筛选</span><span class="n">karma</span><span class="err">≥</span><span class="mi">3</span><span class="err">的帖子</span>
+<span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="err">去重、清洗、过滤</span>
+<span class="mi">4</span><span class="o">.</span><span class="w"> </span><span class="err">最终</span><span class="o">:</span><span class="w"> </span><span class="mi">800</span><span class="err">万文档，</span><span class="mi">40</span><span class="n">GB文本</span>
+
+<span class="err">与</span><span class="n">Common</span><span class="w"> </span><span class="n">Crawl对比</span><span class="o">:</span>
+
+<span class="o">-</span><span class="w"> </span><span class="err">更高质量</span><span class="o">:</span><span class="w"> </span><span class="err">人工筛选</span><span class="o">(</span><span class="err">点赞</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="err">更多样性</span><span class="o">:</span><span class="w"> </span><span class="err">涵盖各种主题</span>
+<span class="o">-</span><span class="w"> </span><span class="err">更少噪声</span><span class="o">:</span><span class="w"> </span><span class="err">避免低质量网页</span>
+</code></pre></div>
+
+<p><strong>技术创新细节</strong>:</p>
+<ol>
+<li>
+<p><strong>架构改进</strong>:
+   - Layer Normalization移至每个sub-block输入
+   - 在最后一个self-attention后增加Layer Norm
+   - 初始化改进: 残差层权重缩放1/√N (层数)
+   - 词汇表扩大至50,257</p>
+</li>
+<li>
+<p><strong>训练策略</strong>:
+   - Batch size: 512
+   - 学习率: 根据模型大小调整
+   - 使用BPE (Byte Pair Encoding)
+   - 梯度累积步数增加</p>
+</li>
+<li>
+<p><strong>生成技巧</strong>:
+   - Top-k sampling (k=40)
+   - 温度控制 (temperature=1.0)
+   - 重复惩罚机制</p>
+</li>
+</ol>
+<p><strong>实验结果分析</strong>:</p>
+<p>| 任务 | 数据集 | GPT-2 Zero-shot | 监督SOTA | 差距 |</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>数据集</th>
+<th>GPT-2 Zero-shot</th>
+<th>监督SOTA</th>
+<th>差距</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语言建模</td>
+<td>PTB</td>
+<td>35.76 PPL</td>
+<td>35.76 PPL</td>
+<td>持平</td>
+</tr>
+<tr>
+<td>阅读理解</td>
+<td>CoQA</td>
+<td>55.0 F1</td>
+<td>89.0 F1</td>
+<td>-34.0</td>
+</tr>
+<tr>
+<td>翻译(En-Fr)</td>
+<td>WMT'14</td>
+<td>5 BLEU</td>
+<td>45.6 BLEU</td>
+<td>-40.6</td>
+</tr>
+<tr>
+<td>总结</td>
+<td>CNN/DM</td>
+<td>29.34 ROUGE</td>
+<td>39.75 ROUGE</td>
+<td>-10.41</td>
+</tr>
+<tr>
+<td>常识推理</td>
+<td>LAMBADA</td>
+<td>63.24%</td>
+<td>68.62%</td>
+<td>-5.38</td>
+</tr>
+</tbody>
+</table>
+<p><strong>零样本能力展示</strong>:</p>
+<ol>
+<li>
+<p><strong>文本生成</strong>:
+   - 连贯的长文本
+   - 主题一致性
+   - 风格模仿</p>
+</li>
+<li>
+<p><strong>任务理解</strong>:
+   - 通过prompt理解任务意图
+   - 无需专门训练</p>
+</li>
+<li>
+<p><strong>知识应用</strong>:
+   - 事实性问答
+   - 简单推理</p>
+</li>
+</ol>
+<p><strong>发布策略与伦理考量</strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="err">发布时间线</span><span class="o">:</span>
+<span class="mf">2019.02</span><span class="o">:</span><span class="w"> </span><span class="err">发布论文，仅公开</span><span class="mi">117</span><span class="n">M模型</span>
+<span class="mf">2019.05</span><span class="o">:</span><span class="w"> </span><span class="err">公开</span><span class="mi">345</span><span class="n">M模型</span>
+<span class="mf">2019.08</span><span class="o">:</span><span class="w"> </span><span class="err">公开</span><span class="mi">774</span><span class="n">M模型</span>
+<span class="mf">2019.11</span><span class="o">:</span><span class="w"> </span><span class="err">公开</span><span class="mf">1.5</span><span class="n">B完整模型</span>
+
+<span class="err">担忧点</span><span class="o">:</span>
+
+<span class="o">-</span><span class="w"> </span><span class="err">生成虚假新闻</span>
+<span class="o">-</span><span class="w"> </span><span class="err">自动化垃圾邮件</span>
+<span class="o">-</span><span class="w"> </span><span class="err">模仿特定人物风格</span>
+<span class="o">-</span><span class="w"> </span><span class="err">生成有害内容</span>
+</code></pre></div>
+
+<p><strong>社会影响与讨论</strong>:</p>
+<ol>
+<li>
+<p><strong>正面影响</strong>:
+   - 推动NLP研究进展
+   - 启发更大模型研究
+   - 提高AI安全意识</p>
+</li>
+<li>
+<p><strong>负面担忧</strong>:
+   - 滥用风险
+   - 信息真实性问题
+   - 技术不平等</p>
+</li>
+<li>
+<p><strong>行业响应</strong>:
+   - 其他组织开始重视安全
+   - 分阶段发布成为惯例
+   - 加速AI治理讨论</p>
+</li>
+</ol>
+<p><strong>技术遗产</strong>:</p>
 <ul>
-<li>"太危险而不能发布"引发AI伦理讨论</li>
-<li>分阶段发布策略成为行业标准</li>
+<li>验证了规模化的重要性</li>
+<li>开创zero-shot/few-shot时代</li>
+<li>prompt engineering的萌芽</li>
+<li>影响GPT-3、PaLM、LLaMA等后续模型</li>
 </ul>
 <h3 id="23-gpt-3-few-shot-20205">2.3 GPT-3: Few-shot学习的巅峰 (2020年5月)</h3>
 <p><strong>论文</strong>: "Language Models are Few-Shot Learners"

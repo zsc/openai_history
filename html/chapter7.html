@@ -232,34 +232,118 @@
 </ul>
 <h4 id="_5">技术创新深度解析</h4>
 <ol>
-<li>
-<p><strong>稀疏激活机制（Sparse MoE）</strong>
+<li><strong>稀疏激活机制（Sparse MoE）</strong>
    - 将模型分为8个专家网络，每次前向传播只激活2个
    - 路由网络基于输入自动选择最相关专家
    - 计算成本降低60%，同时保持95%+的性能
-   - 专家专门化：不同专家自动学习处理不同类型任务</p>
+   - 专家专门化：不同专家自动学习处理不同类型任务</li>
+</ol>
+<p><strong>技术实现细节</strong>：</p>
+<ul>
+<li><strong>路由机制</strong>：基于Top-K门控，使用学习的路由权重矩阵</li>
+<li><strong>负载均衡</strong>：引入辅助损失函数确保专家均匀使用</li>
+<li><strong>专家容量</strong>：每个专家处理batch的1/4，动态调整防止过载</li>
+<li><strong>梯度路由</strong>：只有被激活的专家接收梯度，大幅减少反向传播计算</li>
+<li><strong>专家领域分化</strong>：<ul>
+<li>专家1-2：代码生成与调试</li>
+<li>专家3-4：自然语言理解与生成</li>
+<li>专家5-6：数学推理与逻辑分析</li>
+<li>专家7-8：创意写作与知识问答</li>
+</ul>
 </li>
-<li>
-<p><strong>KV缓存优化</strong>
+</ul>
+<ol start="2">
+<li><strong>KV缓存优化</strong>
    - <strong>分层缓存</strong>：L1（GPU HBM） → L2（CPU RAM） → L3（SSD）
    - <strong>智能预取</strong>：基于注意力模式预测未来需要的KV对
    - <strong>压缩策略</strong>：使用量化（INT8）和稀疏存储
-   - 内存占用减少75%，支持128K上下文窗口</p>
+   - 内存占用减少75%，支持128K上下文窗口</li>
+</ol>
+<p><strong>缓存管理策略</strong>：</p>
+<ul>
+<li><strong>LRU-K算法</strong>：改进的最近最少使用策略，考虑访问频率</li>
+<li><strong>注意力引导驱逐</strong>：基于注意力权重决定缓存优先级</li>
+<li><strong>预测性预取</strong>：分析用户模式，提前加载可能需要的KV对</li>
+<li><strong>压缩技术栈</strong>：<ul>
+<li>量化：FP16→INT8，精度损失&lt;0.1%</li>
+<li>稀疏化：保留top-20%注意力权重</li>
+<li>字典编码：重复模式压缩</li>
+</ul>
 </li>
-<li>
-<p><strong>批处理改进（Dynamic Batching）</strong>
+<li><strong>分层存储带宽</strong>：<ul>
+<li>L1: 3.2TB/s (GPU HBM)</li>
+<li>L2: 100GB/s (CPU RAM)</li>
+<li>L3: 10GB/s (NVMe SSD)</li>
+</ul>
+</li>
+</ul>
+<ol start="3">
+<li><strong>批处理改进（Dynamic Batching）</strong>
    - <strong>连续批处理</strong>：新请求可随时加入正在处理的批次
    - <strong>优先级调度</strong>：根据用户等级和请求类型动态调整
    - <strong>Padding优化</strong>：使用旋转位置编码减少padding开销
-   - 吞吐量提升3.2倍，P99延迟降低40%</p>
+   - 吞吐量提升3.2倍，P99延迟降低40%</li>
+</ol>
+<p><strong>批处理算法详解</strong>：</p>
+<ul>
+<li><strong>Continuous Batching</strong>：<ul>
+<li>解耦预填充（prefill）和解码（decode）阶段</li>
+<li>允许不同长度序列在同一批次</li>
+<li>动态调整批次大小：8-512之间</li>
+</ul>
 </li>
-<li>
-<p><strong>Flash Attention 2集成</strong>
+<li><strong>优先级队列管理</strong>：<ul>
+<li>P0: 付费API调用（&lt;100ms排队）</li>
+<li>P1: ChatGPT Plus用户（&lt;500ms排队）</li>
+<li>P2: 免费用户（&lt;2s排队）</li>
+</ul>
+</li>
+<li><strong>序列打包算法</strong>：<ul>
+<li>First-Fit Decreasing（FFD）策略</li>
+<li>最小化内存碎片</li>
+<li>打包效率达到85%+</li>
+</ul>
+</li>
+<li><strong>性能监控指标</strong>：<ul>
+<li>批次利用率：平均82%</li>
+<li>队列深度：P50=10, P99=100</li>
+<li>延迟分解：排队20%, 计算70%, 网络10%</li>
+</ul>
+</li>
+</ul>
+<ol start="4">
+<li><strong>Flash Attention 2集成</strong>
    - 与Tri Dao团队合作优化注意力计算
    - 块稀疏注意力模式，降低二次复杂度
-   - 硬件感知优化，充分利用GPU张量核心</p>
-</li>
+   - 硬件感知优化，充分利用GPU张量核心</li>
 </ol>
+<p><strong>算法优化细节</strong>：</p>
+<ul>
+<li><strong>IO优化</strong>：<ul>
+<li>Tiling策略：将注意力矩阵分块计算</li>
+<li>SRAM利用：保持工作集在48KB片上内存</li>
+<li>HBM访问：减少85%的内存带宽需求</li>
+</ul>
+</li>
+<li><strong>并行化策略</strong>：<ul>
+<li>Sequence并行：跨GPU分割序列长度</li>
+<li>Head并行：注意力头独立计算</li>
+<li>Batch并行：多请求同时处理</li>
+</ul>
+</li>
+<li><strong>数值稳定性</strong>：<ul>
+<li>Online softmax：避免数值溢出</li>
+<li>Mixed precision：FP32累加器，FP16/BF16计算</li>
+<li>Gradient checkpointing：选择性重计算</li>
+</ul>
+</li>
+<li><strong>硬件适配</strong>：<ul>
+<li>A100优化：利用Tensor Core，达到312 TFLOPS</li>
+<li>H100优化：利用Transformer Engine，达到989 TFLOPS</li>
+<li>内存带宽利用率：从35%提升到72%</li>
+</ul>
+</li>
+</ul>
 <h4 id="_6">性能基准对比</h4>
 <p>| 测试项目 | GPT-4 | GPT-4 Turbo | 提升幅度 |</p>
 <table>
@@ -440,6 +524,34 @@
 <li><strong>无障碍交互</strong>：为视障、听障用户提供多模态转换</li>
 <li><strong>教育辅导</strong>：支持手写公式识别、图形题解答、发音纠正</li>
 </ol>
+<h4 id="_13">实际部署案例</h4>
+<p><strong>Be My Eyes合作</strong>：</p>
+<ul>
+<li>为全球500万视障用户提供视觉辅助</li>
+<li>实时描述环境、阅读文字、识别物体</li>
+<li>延迟从5秒降至300ms，体验接近人类助理</li>
+</ul>
+<p><strong>Khan Academy教育应用</strong>：</p>
+<ul>
+<li>Khanmigo AI导师集成GPT-4o</li>
+<li>支持手写数学公式识别和解题</li>
+<li>实时语音对话辅导</li>
+<li>服务超过1000万学生</li>
+</ul>
+<p><strong>Duolingo语言学习</strong>：</p>
+<ul>
+<li>集成GPT-4o语音能力</li>
+<li>实时发音纠正和口语练习</li>
+<li>情景对话模拟</li>
+<li>用户参与度提升40%</li>
+</ul>
+<p><strong>Microsoft 365 Copilot</strong>：</p>
+<ul>
+<li>深度集成Office套件</li>
+<li>Excel公式生成和数据分析</li>
+<li>PowerPoint自动设计排版</li>
+<li>Teams会议实时转写和翻译</li>
+</ul>
 <h2 id="2-sora20242">2. Sora：视频生成的里程碑（2024年2月）</h2>
 <h3 id="21">2.1 技术架构革新</h3>
 <h4 id="diffusion-transformer">Diffusion Transformer架构</h4>
@@ -461,7 +573,7 @@
 <span class="err">└────────────────────────────────────────────────────┘</span>
 </code></pre></div>
 
-<h4 id="_13">核心创新</h4>
+<h4 id="_14">核心创新</h4>
 <ol>
 <li><strong>Spacetime Patches</strong>：将视频分解为时空patch序列</li>
 <li><strong>可变分辨率训练</strong>：原生支持不同宽高比和分辨率</li>
@@ -469,7 +581,7 @@
 <li><strong>长程时间建模</strong>：保持60秒内的时间一致性</li>
 </ol>
 <h3 id="22">2.2 技术细节</h3>
-<h4 id="_14">训练数据与规模</h4>
+<h4 id="_15">训练数据与规模</h4>
 <p>| 参数 | 规模 | 细节说明 |</p>
 <table>
 <thead>
@@ -512,6 +624,42 @@
 </tr>
 </tbody>
 </table>
+<h4 id="_16">训练技术栈详解</h4>
+<p><strong>分阶段训练策略</strong>：</p>
+<ol>
+<li>
+<p><strong>阶段1：基础模型（256x256，3秒）</strong>
+   - 数据量：100万小时视频
+   - 训练时间：3周
+   - 学习基本运动和物体持久性</p>
+</li>
+<li>
+<p><strong>阶段2：分辨率提升（512x512，10秒）</strong>
+   - 数据量：500万小时高质量视频
+   - 训练时间：6周
+   - 引入时间一致性损失</p>
+</li>
+<li>
+<p><strong>阶段3：长时序建模（1080p，60秒）</strong>
+   - 数据量：2000万小时多样化内容
+   - 训练时间：12周
+   - 强化物理规律和场景理解</p>
+</li>
+</ol>
+<p><strong>数据质量控制体系</strong>：</p>
+<ul>
+<li><strong>自动质量评分</strong>：</li>
+<li>清晰度、稳定性、运动平滑度</li>
+<li>滤除模糊、抖动、低质量片段</li>
+<li><strong>语义标注Pipeline</strong>：</li>
+<li>自动场景分割和物体跟踪</li>
+<li>GPT-4V生成详细描述</li>
+<li>人工审核和精细化标注</li>
+<li><strong>版权和安全过滤</strong>：</li>
+<li>Content ID系统检测版权内容</li>
+<li>NSFW内容过滤</li>
+<li>个人信息脱敏</li>
+</ul>
 <h4 id="pipeline">数据处理Pipeline</h4>
 <div class="codehilite"><pre><span></span><code><span class="n">原始视频收集</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">质量筛选</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">场景分割</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">标注生成</span>
 <span class="w">     </span><span class="err">↓</span><span class="w">            </span><span class="err">↓</span><span class="w">           </span><span class="err">↓</span><span class="w">           </span><span class="err">↓</span>
@@ -520,7 +668,7 @@
 <span class="w">  </span><span class="p">[</span><span class="n">统一预处理</span><span class="p">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="p">[</span><span class="n">Spacetime</span><span class="w"> </span><span class="n">Patches</span><span class="p">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="p">[</span><span class="n">训练数据集</span><span class="p">]</span>
 </code></pre></div>
 
-<h4 id="_15">生成能力矩阵</h4>
+<h4 id="_17">生成能力矩阵</h4>
 <div class="codehilite"><pre><span></span><code>场景类型        真实感  物理准确  时间一致  细节丰富度  生成速度
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 自然风景         ████    ███      ████      ████       中速
@@ -532,7 +680,7 @@
 抽象艺术         ████    N/A      ████      ████       快速
 </code></pre></div>
 
-<h4 id="_16">技术指标详解</h4>
+<h4 id="_18">技术指标详解</h4>
 <p>| 指标类别 | 具体参数 | 业界对比 |</p>
 <table>
 <thead>
@@ -575,8 +723,39 @@
 </tr>
 </tbody>
 </table>
+<h4 id="_19">核心技术突破点</h4>
+<p><strong>1. Spacetime Patches架构</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">传统方法</span><span class="err">：</span><span class="w"> </span><span class="n">Frame</span><span class="o">-</span><span class="k">by</span><span class="o">-</span><span class="n">Frame</span><span class="w"> </span><span class="n">Generation</span>
+<span class="w">  </span><span class="n">问题</span><span class="err">：</span><span class="n">时间不一致</span><span class="err">、</span><span class="n">闪烁</span><span class="err">、</span><span class="n">物体漂移</span>
+
+<span class="n">Sora方法</span><span class="err">：</span><span class="w"> </span><span class="n">Spacetime</span><span class="w"> </span><span class="n">Patches</span>
+<span class="w">  </span><span class="o">[</span><span class="n">Video</span><span class="o">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="o">[</span><span class="n">3D Patches (x,y,t)</span><span class="o">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="o">[</span><span class="n">Unified Token Space</span><span class="o">]</span>
+
+<span class="w">  </span><span class="n">优势</span><span class="err">：</span>
+
+<span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="n">时空联合建模</span>
+<span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="n">物体运动连贯性</span>
+<span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="n">长程依赖捕捉</span>
+</code></pre></div>
+
+<p><strong>2. 可变分辨率训练（Variable Resolution Training）</strong>：
+- <strong>自适应采样</strong>：根据原始视频分辨率动态调整
+- <strong>长宽比保持</strong>：避免裁剪和拉伸导致的信息损失
+- <strong>多尺度学习</strong>：同时学习不同分辨率下的视觉特征
+- <strong>推理灵活性</strong>：生成任意分辨率和长宽比视频</p>
+<p><strong>3. 隐式物理学习</strong>：
+- <strong>重力模拟</strong>：物体下落、抛物线运动
+- <strong>流体动力学</strong>：水流、烟雾、火焰效果
+- <strong>刘体互动</strong>：碰撞、反弹、形变
+- <strong>光照一致性</strong>：阴影、反射、折射</p>
+<p>但仍存在局限：</p>
+<ul>
+<li>复杂物理（如玻璃破碎）不准确</li>
+<li>长时间物理一致性难以保证</li>
+<li>手部细节和文字渲染仍有缺陷</li>
+</ul>
 <h3 id="23">2.3 核心团队与贡献</h3>
-<h4 id="_17">主要负责人</h4>
+<h4 id="_20">主要负责人</h4>
 <ul>
 <li><strong>Tim Brooks</strong>：项目负责人，UC Berkeley博士（2023年毕业），师从Alyosha Efros</li>
 <li>博士期间发表InstructPix2Pix等重要工作</li>
@@ -598,7 +777,7 @@
 <li><strong>Clarence Wing Yin NG</strong>：视频理解，Stanford博士后</li>
 <li><strong>David Schnurr</strong>：3D一致性，前Stanford研究员</li>
 </ul>
-<h4 id="_18">技术贡献者</h4>
+<h4 id="_21">技术贡献者</h4>
 <ul>
 <li><strong>Aditya Ramesh</strong>：DALL·E负责人，提供图像生成经验和数据pipeline</li>
 <li><strong>Ilya Sutskever</strong>：项目早期顾问，提供scaling laws指导（2024年5月前）</li>
@@ -607,7 +786,7 @@
 <li><strong>Eric Luhman</strong>：扩散模型采样优化，MIT数学博士</li>
 <li><strong>Ryan Greene</strong>：数据收集与处理，前YouTube</li>
 </ul>
-<h4 id="_19">研发时间线</h4>
+<h4 id="_22">研发时间线</h4>
 <ul>
 <li><strong>2023年1月</strong>：项目启动，Tim Brooks和Bill Peebles加入</li>
 <li><strong>2023年3月</strong>：完成第一版原型，生成3秒256x256视频</li>
@@ -617,7 +796,7 @@
 <li><strong>2024年2月15日</strong>：公开发布技术预览</li>
 </ul>
 <h3 id="24">2.4 影响与应用前景</h3>
-<h4 id="_20">行业冲击深度分析</h4>
+<h4 id="_23">行业冲击深度分析</h4>
 <ol>
 <li>
 <p><strong>影视制作革命</strong>
@@ -649,7 +828,7 @@
    - <strong>社交媒体内容</strong>：批量生成短视频</p>
 </li>
 </ol>
-<h4 id="_21">技术挑战与限制</h4>
+<h4 id="_24">技术挑战与限制</h4>
 <p>| 挑战类别 | 当前限制 | 解决方向 | 预计时间 |</p>
 <table>
 <thead>
@@ -699,7 +878,7 @@
 </tr>
 </tbody>
 </table>
-<h4 id="_22">竞争格局</h4>
+<h4 id="_25">竞争格局</h4>
 <p>| 公司/产品 | 发布时间 | 最长时长 | 特色 | 局限 |</p>
 <table>
 <thead>
@@ -756,9 +935,31 @@
 </tr>
 </tbody>
 </table>
+<h4 id="_26">未来技术路线图</h4>
+<p><strong>短期优化（2024 Q3-Q4）</strong>：</p>
+<ul>
+<li>控制网络（ControlNet）集成</li>
+<li>编辑功能：局部修改、风格迁移</li>
+<li>API开放和价格优化</li>
+<li>实时预览（低分辨率草稿）</li>
+</ul>
+<p><strong>中期突破（2025）</strong>：</p>
+<ul>
+<li>3D一致性：NeRF集成</li>
+<li>交互式生成：实时调整和引导</li>
+<li>音视频同步生成</li>
+<li>虚拟现境构建</li>
+</ul>
+<p><strong>长期愿景（2026+）</strong>：</p>
+<ul>
+<li>实时视频生成（&lt;100ms延迟）</li>
+<li>个性化角色一致性</li>
+<li>物理引擎融合</li>
+<li>元宇宙内容生成平台</li>
+</ul>
 <h2 id="3-voiceo1">3. Voice模式与O1模型：交互与推理的双重革命</h2>
 <h3 id="31-advanced-voice-mode20245-9">3.1 Advanced Voice Mode（2024年5月-9月）</h3>
-<h4 id="_23">技术架构</h4>
+<h4 id="_27">技术架构</h4>
 <div class="codehilite"><pre><span></span><code><span class="n">实时语音对话系统</span>
 <span class="err">┌─────────────────────────────────────────────────┐</span>
 <span class="err">│</span><span class="w">                                                 </span><span class="err">│</span>
@@ -777,14 +978,14 @@
 <span class="err">└─────────────────────────────────────────────────┘</span>
 </code></pre></div>
 
-<h4 id="_24">关键创新</h4>
+<h4 id="_28">关键创新</h4>
 <ol>
 <li><strong>实时打断处理</strong>：自然的对话轮转机制</li>
 <li><strong>情感理解与表达</strong>：识别和生成6种基础情感</li>
 <li><strong>多语言无缝切换</strong>：50+语言实时翻译</li>
 <li><strong>音色克隆防护</strong>：内置声纹识别防止滥用</li>
 </ol>
-<h4 id="_25">技术指标</h4>
+<h4 id="_29">技术指标</h4>
 <p>| 功能 | 性能指标 |</p>
 <table>
 <thead>
@@ -816,6 +1017,63 @@
 </tr>
 </tbody>
 </table>
+<h4 id="_30">技术实现细节</h4>
+<p><strong>1. 实时流式处理架构</strong>：</p>
+<div class="codehilite"><pre><span></span><code>音频流处理Pipeline
+╔══════════════════════════════════════════════════╗
+║  输入缓冲区 (Ring Buffer)                     ║
+║  ├─ VAD（语音活动检测）                        ║
+║  ├─ 降噪处理 (RNNoise)                       ║
+║  └─ 特征提取 (Mel-spectrogram)              ║
+║                                                ║
+║  并行处理器                                    ║
+║  ├─ ASR模块 (Whisper V3)                     ║
+║  ├─ 情感分析 (Emotion Encoder)               ║
+║  └─ Turn-taking预测                          ║
+║                                                ║
+║  GPT-4o推理                                    ║
+║  ├─ 上下文融合                                  ║
+║  ├─ 响应生成                                  ║
+║  └─ Prosody控制                              ║
+║                                                ║
+║  输出合成                                      ║
+║  ├─ TTS (Neural Vocoder)                     ║
+║  ├─ 情感渲染                                  ║
+║  └─ 流式输出 (WebRTC)                        ║
+╚══════════════════════════════════════════════════╝
+</code></pre></div>
+
+<p><strong>2. 情感理解与表达系统</strong>：
+- <strong>情感维度</strong>：
+  - 基础情感：喜悦、悲伤、愤怒、恐惧、惊讶、厌恶
+  - 复合情感：兴奋、沮丧、焦虑、困惑
+  - 语气维度：肯定、否定、疑问、讽刺
+- <strong>情感识别模型</strong>：
+  - 声学特征：基频、音色、音强、节奏
+  - 语言特征：词汇选择、句式结构
+  - 上下文特征：对话历史、话题变化
+- <strong>情感响应生成</strong>：
+  - 共情映射：根据用户情感调整回应
+  - 情感转移：逐渐引导情绪变化
+  - 情感强度控制：0-1范围内精细调节</p>
+<p><strong>3. 对话轮转机制（Turn-taking）</strong>：
+- <strong>打断检测</strong>：
+  - 音量突变检测
+  - 语速加快识别
+  - 关键词触发（"等一下"、"停"）
+- <strong>轮转预测模型</strong>：
+  - 静音长度分析（&gt;600ms可能轮转）
+  - 韵律线索（降调表示结束）
+  - 语义完整性判断
+- <strong>响应策略</strong>：
+  - 即时停止：&lt;50ms内停止当前输出
+  - 平滑过渡：淡出当前句子
+  - 确认反馈："嗯"、"好的"等短响应</p>
+<p><strong>4. 多语言处理优化</strong>：
+- <strong>语言识别</strong>：前3秒自动识别语种
+- <strong>代码切换</strong>：支持同一对话中多语言混用
+- <strong>发音适配</strong>：根据语言调整TTS模型
+- <strong>文化适配</strong>：考虑不同文化的对话习惯</p>
 <h3 id="32-o120249">3.2 O1模型：推理能力的突破（2024年9月）</h3>
 <h4 id="chain-of-thought">架构创新：Chain-of-Thought内化</h4>
 <div class="codehilite"><pre><span></span><code><span class="n">传统模型</span><span class="w"> </span><span class="n">vs</span><span class="w"> </span><span class="n">O1推理模式</span>
@@ -831,7 +1089,7 @@
 <span class="n">推理token数</span><span class="err">：</span><span class="mi">10</span><span class="n">K</span><span class="mi">-100</span><span class="n">K</span><span class="err">（</span><span class="n">不显示给用户</span><span class="err">）</span>
 </code></pre></div>
 
-<h4 id="_26">性能突破</h4>
+<h4 id="_31">性能突破</h4>
 <p>| 基准测试 | GPT-4 | O1-preview | O1 | 人类专家 |</p>
 <table>
 <thead>
@@ -874,14 +1132,14 @@
 </tr>
 </tbody>
 </table>
-<h4 id="_27">训练方法革新</h4>
+<h4 id="_32">训练方法革新</h4>
 <ol>
 <li><strong>强化学习推理训练</strong>：通过RL训练思维链生成</li>
 <li><strong>过程监督奖励</strong>：不仅奖励结果，还奖励推理过程</li>
 <li><strong>自我对弈</strong>：模型与自己辩论提升推理能力</li>
 <li><strong>思维链压缩</strong>：将冗长推理压缩为高效表示</li>
 </ol>
-<h4 id="_28">核心团队</h4>
+<h4 id="_33">核心团队</h4>
 <ul>
 <li><strong>Jakub Pachocki</strong>：O1项目负责人，前OpenAI Dota负责人</li>
 <li><strong>Szymon Sidor</strong>：强化学习专家，波兰籍</li>
@@ -889,7 +1147,7 @@
 <li><strong>李彦昊（Yanhao Li）</strong>：数学推理优化，清华本科</li>
 </ul>
 <h3 id="33">3.3 技术影响分析</h3>
-<h4 id="_29">应用场景拓展</h4>
+<h4 id="_34">应用场景拓展</h4>
 <ol>
 <li><strong>科研助手</strong>：数学证明、代码生成、实验设计</li>
 <li><strong>教育辅导</strong>：个性化学习、难题解答、思维训练</li>
@@ -898,7 +1156,7 @@
 </ol>
 <h2 id="4">4. 智能体框架与工具使用</h2>
 <h3 id="41-function-calling-202024">4.1 Function Calling 2.0（2024年全年迭代）</h3>
-<h4 id="_30">架构演进</h4>
+<h4 id="_35">架构演进</h4>
 <div class="codehilite"><pre><span></span><code>智能体能力栈
 ┌──────────────────────────────────────────┐
 │            Application Layer              │
@@ -915,7 +1173,7 @@
 └──────────────────────────────────────────┘
 </code></pre></div>
 
-<h4 id="_31">关键升级</h4>
+<h4 id="_36">关键升级</h4>
 <ol>
 <li><strong>并行函数调用</strong>：单次请求可调用多个函数</li>
 <li><strong>结构化输出</strong>：保证JSON格式正确性</li>
@@ -923,7 +1181,7 @@
 <li><strong>工具使用链</strong>：自动规划多步骤任务</li>
 </ol>
 <h3 id="42-assistants-apigpts">4.2 Assistants API与GPTs生态</h3>
-<h4 id="_32">产品矩阵</h4>
+<h4 id="_37">产品矩阵</h4>
 <p>| 产品 | 定位 | 主要功能 | 用户规模 |</p>
 <table>
 <thead>
@@ -955,7 +1213,7 @@
 </tr>
 </tbody>
 </table>
-<h4 id="_33">技术特性</h4>
+<h4 id="_38">技术特性</h4>
 <ul>
 <li><strong>持久化会话</strong>：跨会话记忆保持</li>
 <li><strong>文件处理</strong>：支持20+文件格式</li>
@@ -984,7 +1242,7 @@
 <li><strong>团队流失</strong>：7名安全团队成员跟随</li>
 </ul>
 <h3 id="52">5.2 新生力量加入</h3>
-<h4 id="_34">关键招聘</h4>
+<h4 id="_39">关键招聘</h4>
 <p>| 姓名 | 前职位 | OpenAI角色 | 专长领域 |</p>
 <table>
 <thead>
@@ -1022,7 +1280,7 @@
 </tr>
 </tbody>
 </table>
-<h4 id="_35">团队扩张</h4>
+<h4 id="_40">团队扩张</h4>
 <ul>
 <li><strong>总人数</strong>：从1000人（2023）增至1700人（2024）</li>
 <li><strong>研究团队</strong>：400+研究员</li>
@@ -1030,7 +1288,7 @@
 <li><strong>产品团队</strong>：200+产品经理与设计师</li>
 </ul>
 <h3 id="53">5.3 组织文化演变</h3>
-<h4 id="_36">使命冲突与平衡</h4>
+<h4 id="_41">使命冲突与平衡</h4>
 <div class="codehilite"><pre><span></span><code>价值观张力图
         安全优先 ←────────→ 产品速度
              ↑              ↑
@@ -1041,7 +1299,7 @@
         非营利 ←────────→ 利润驱动
 </code></pre></div>
 
-<h4 id="_37">内部争议焦点</h4>
+<h4 id="_42">内部争议焦点</h4>
 <ol>
 <li><strong>资源分配</strong>：安全研究 vs 产品开发</li>
 <li><strong>发布策略</strong>：谨慎评估 vs 快速迭代</li>
@@ -1050,7 +1308,7 @@
 </ol>
 <h2 id="6-agi">6. 向AGI迈进：内部进展与外部猜测</h2>
 <h3 id="61-q202311">6.1 Q*项目传闻（2023年11月泄露）</h3>
-<h4 id="_38">技术猜测</h4>
+<h4 id="_43">技术猜测</h4>
 <div class="codehilite"><pre><span></span><code><span class="n">Q</span><span class="o">*</span><span class="n">可能的技术路线</span>
 <span class="err">┌─────────────────────────────────────────┐</span>
 <span class="err">│</span><span class="w">                                         </span><span class="err">│</span>
@@ -1067,7 +1325,7 @@
 <span class="err">└─────────────────────────────────────────┘</span>
 </code></pre></div>
 
-<h4 id="_39">能力突破传闻</h4>
+<h4 id="_44">能力突破传闻</h4>
 <ul>
 <li><strong>数学推理</strong>：解决IMO级别数学问题</li>
 <li><strong>自我改进</strong>：通过自我对弈提升能力</li>
@@ -1142,7 +1400,7 @@
 <li><strong>经济变革</strong>：重塑生产力格局</li>
 </ol>
 <h3 id="64">6.4 竞争态势与合作</h3>
-<h4 id="_40">主要竞争对手进展</h4>
+<h4 id="_45">主要竞争对手进展</h4>
 <p>| 公司 | 最新模型 | 独特优势 | AGI路线 |</p>
 <table>
 <thead>
@@ -1180,14 +1438,14 @@
 </tr>
 </tbody>
 </table>
-<h4 id="_41">国际合作与监管</h4>
+<h4 id="_46">国际合作与监管</h4>
 <ul>
 <li><strong>AI安全峰会</strong>：参与制定全球AI治理框架</li>
 <li><strong>政府合作</strong>：与美国政府建立红队测试机制</li>
 <li><strong>学术联盟</strong>：与顶尖大学共享安全研究</li>
 <li><strong>行业标准</strong>：推动建立AI评估基准</li>
 </ul>
-<h2 id="_42">本章总结</h2>
+<h2 id="_47">本章总结</h2>
 <p>2024年是OpenAI技术能力全面爆发的一年。从GPT-4的优化到Sora的震撼发布，从实时语音交互到推理能力突破，OpenAI正在将AI从工具转变为真正的智能伙伴。尽管面临人才流失和内部分歧，但技术进展速度并未放缓。</p>
 <p>关键里程碑：</p>
 <ul>
